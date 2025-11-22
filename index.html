@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubinho Bot - Seu Companheiro de GTA RP</title>
+    <meta name="description" content="Conheça o Rubinho, o bot assistente para GTA RP criado por Ghost e Derxan. Mantenha o seu jogo em outro nível. Apoie o projeto!">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Paleta de Cores Pastel (Modo Escuro) --- */
+        :root {
+            --background-soft: #1E1C18; /* Cinza-quente super escuro */
+            --background-light: #2A2723; /* Cinza-quente para cards */
+            --primary-color: #A8C9A0;  /* Verde-sálvia suave (Mantido) */
+            --accent-color: #FECB9F;   /* Pêssego / Damasco suave (Mantido) */
+            --text-dark: #EAE8E2;      /* Um "branco-antigo" para texto */
+            --text-light: #A09C94;     /* Cinza-claro para subtextos */
+            
+            /* Tipografia (Mantida) */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* --- Configurações Gerais (Modo Escuro) --- */
+        body {
+            font-family: var(--font-body);
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-soft);
+            color: var(--text-dark); /* Cor de texto padrão agora é clara */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+
+            /* Detalhe "Maximalista": Textura de grão sutil (clara) */
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAnElEQVR42u3WsQkAMAhE0f2f2l1IIBSB8ghIZu86r7k3YGG8AOJLxAABBBhggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAACCDBggAAC/wL0YgBWUT0tEAAAAABJRU5ErkJggg==');
+            background-repeat: repeat;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* --- Banner de Doação (Cor Primária) --- */
+        .donation-banner {
+            background-color: var(--primary-color);
+            color: var(--background-soft); /* Texto escuro */
+            padding: 14px 20px;
+            text-align: center;
+            font-weight: 600;
+            font-family: var(--font-body);
+            position: relative;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        .donation-banner p {
+            margin: 0;
+            font-size: 1rem;
+        }
+        .donation-banner a {
+            color: var(--text-dark); /* Texto claro */
+            font-weight: 600;
+            text-decoration: none;
+            background-color: var(--background-light); /* Fundo de card escuro */
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-left: 10px;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .donation-banner a:hover {
+            background-color: var(--background-soft);
+            color: var(--text-dark);
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Animações Gerais (Mantidas) --- */
+        .animated-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                        transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Cabeçalho (Modo Escuro) --- */
+        header {
+            background: var(--background-soft);
+            text-align: center;
+            padding: 100px 20px 80px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Borda clara sutil */
+        }
+        
+        .logo {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            animation: gentleBob 3s infinite alternate ease-in-out;
+            display: inline-block;
+        }
+        
+        @keyframes gentleBob {
+            from { transform: translateY(-5px) scale(1); }
+            to { transform: translateY(5px) scale(1.02); }
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 6.5rem;
+            line-height: 1;
+            color: var(--text-dark); /* Texto claro */
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        header .tagline {
+            font-family: var(--font-body);
+            font-size: 1.5rem;
+            color: var(--text-light); /* Subtexto claro */
+            font-weight: 400;
+            margin-top: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Seções Gerais (Modo Escuro) --- */
+        .section {
+            padding: 100px 20px;
+            text-align: center;
+        }
+        
+        .section h2 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--text-dark); /* Texto claro */
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Sublinhado na cor Pêssego */
+        .section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        .section.is-visible h2::after {
+            width: 70%;
+            left: 15%;
+        }
+        
+        .section p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: var(--text-light); /* Subtexto claro */
+            line-height: 1.9;
+        }
+
+        /* --- Seção de Recursos (Cards Escuros) --- */
+        #features {
+            background-color: var(--background-soft); /* Fundo principal escuro */
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            background: var(--background-light); /* Fundo de card escuro */
+            border: 1px solid #3F3C36; /* Borda sutil mais clara */
+            border-radius: 16px;
+            padding: 35px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: none; /* Remove a sombra padrão */
+        }
+
+        /* Sombra colorida no hover (Fica ótima no escuro) */
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary-color);
+            box-shadow: 0 25px 50px -10px rgba(168, 201, 160, 0.2);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            display: block;
+        }
+        
+        .feature-card h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--text-dark); /* Texto claro */
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            font-size: 1rem;
+            margin: 0;
+            max-width: none;
+            text-align: left;
+            color: var(--text-light); /* Subtexto claro */
+            line-height: 1.8;
+        }
+        .feature-card p strong {
+            color: var(--text-dark); /* Texto de destaque claro */
+            font-weight: 600;
+        }
+
+        /* --- Seção de Comandos (Lista Escura) --- */
+        #commands {
+            background-color: var(--background-soft);
+        }
+        .command-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+            max-width: 800px;
+            margin: 40px auto 0 auto;
+        }
+        
+        .command-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--background-light); /* Fundo de card escuro */
+            border: 1px solid #3F3C36; /* Borda sutil */
+            padding: 25px 30px;
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        .command-item:hover {
+            transform: scale(1.02);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(168, 201, 160, 0.2);
+        }
+        
+        .command-item strong {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark); /* Texto claro */
+        }
+        
+        .command-item p {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--text-light); /* Subtexto claro */
+            font-family: var(--font-body);
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        /* --- Seção de Apoio (CTA - Mantida Clara para Destaque) --- */
+        #support {
+            background-color: var(--accent-color); /* Fundo Pêssego (Mantido) */
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Ícone de coração (agora mais escuro) */
+        #support::before {
+            content: '\f004';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            font-size: 400px;
+            color: rgba(0, 0, 0, 0.1); /* Sombra escura no fundo pêssego */
+            left: -50px;
+            top: -100px;
+            transform: rotate(-20deg);
+            z-index: 0;
+            opacity: 0.5;
+        }
+        
+        #support .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        #support h2 {
+            color: var(--background-soft); /* Texto super escuro */
+        }
+         #support h2::after {
+            background-color: var(--background-soft); /* Sublinhado escuro */
+         }
+        
+        #support p {
+            color: var(--background-soft);
+            opacity: 0.8;
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+        
+        /* Botão (Estilo Invertido) */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--background-soft); /* Botão escuro */
+            color: var(--text-dark); /* Texto claro */
+            padding: 20px 45px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            background-color: #000; /* Preto puro no hover */
+            color: var(--background-light);
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button i {
+            margin-right: 12px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .cta-button:hover i {
+            transform: rotate(-15deg) scale(1.1);
+        }
+
+        /* --- Rodapé (Modo Escuro) --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 0.95rem;
+            color: var(--text-light); /* Subtexto claro */
+            background-color: var(--background-light); /* Fundo de card escuro */
+            border-top: 1px solid #3F3C36;
+        }
+        footer p { margin: 0; }
+        footer .fas {
+            color: var(--accent-color);
+            margin: 0 3px;
+            transition: all 0.3s ease;
+        }
+        footer .fas:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* --- Responsividade (Ajustes Mínimos) --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 4.5rem; }
+            header .tagline { font-size: 1.2rem; }
+            .section h2 { font-size: 3rem; }
+            
+            .feature-grid { grid-template-columns: 1fr; }
+            .feature-card { text-align: center; }
+            .feature-card i { margin: 0 auto 20px auto; }
+            .feature-card p { text-align: center; }
+            
+            .command-item { 
+                flex-direction: column; 
+                align-items: center; 
+                gap: 10px;
+            }
+            .command-item p { text-align: center; }
+
+            .cta-button { padding: 18px 35px; font-size: 1.1rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .donation-banner { font-size: 0.9rem; line-height: 1.5; }
+            .donation-banner a { display: block; margin-top: 8px; margin-left: 0; }
+            
+            header { padding: 60px 15px 50px 15px; }
+            header h1 { font-size: 3.2rem; }
+            header .tagline { font-size: 1rem; }
+            .logo { font-size: 4rem; }
+            
+            .section { padding: 60px 15px; }
+            .section h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="donation-banner">
+        <div class="container">
+            <p>🐶 O Rubinho te ajuda no RP? Considere fazer uma doação para nos ajudar! <a href="https://livepix.gg/rubinhobot" target="_blank">APOIAR AGORA</a></p>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <i class="fas fa-dog logo"></i> 
+            <h1>Rubinho Bot</h1>
+            <p class="tagline">Seu Companheiro Inteligente para o Mundo de GTA RP</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="purpose" class="section animated-section">
+            <div class="container">
+                <h2>O que o Rubinho Pode Fazer?</h2>
+                <p>
+                    Desenvolvido com carinho por e para a comunidade de GTA RP, o Rubinho é mais do que um bot. Ele é seu assistente pessoal, projetado para otimizar sua experiência de jogo, facilitar a comunicação e enriquecer cada momento do seu roleplay.
+                </p>
+                <p>
+                    Chega de perder tempo com tarefas repetitivas ou buscando informações. O Rubinho cuida disso para você.
+                </p>
+            </div>
+        </section>
+
+        <section id="features" class="section animated-section">
+            <div class="container">
+                <h2>Recursos Incríveis</h2>
+                <p>Veja como o Rubinho transforma a gestão da sua organização com funcionalidades reais e práticas.</p>
+                <div class="feature-grid">
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Recrutamento Automatizado</h3>
+                        <p>Chega de formulários externos. O Rubinho gerencia o processo com <strong>/recrutar</strong> e painéis de admin interativos.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-sort"></i>
+                        <h3>Promoção Facilitada</h3>
+                        <p>Com o comando <strong>/promover</strong>, a administração define o cargo e o bot parabeniza o membro em um canal desejado.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Gestão de Equipe</h3>
+                        <p>Ferramentas de staff poderosas: aplique advertências com <strong>/adv</strong> ou gerencie demissões com <strong>/demitir-membro</strong>.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Comunicação e Registros</h3>
+                        <p>Envie avisos formatados com <strong>/aviso</strong>, liste boletins da PRF com <strong>/listarboletins</strong> e gerencie cursos com painéis próprios.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="commands" class="section animated-section">
+            <div class="container">
+                <h2>Comandos em Destaque</h2>
+                <p>Uma visão rápida de alguns dos comandos que tornam o Rubinho essencial para sua equipe.</p>
+                <div class="command-list">
+                    <div class="command-item">
+                        <strong>/recrutar</strong>
+                        <p>Envia sua aplicação para a organização.</p>
+                    </div>
+                    <div class="command-item">
+                        <strong>/promover</strong>
+                        <p>(Admin) Promove um membro e anuncia.</p>
+                    </div>
+                    <div class="command-item">
+                        <strong>/demitir</strong>
+                        <p>Pede sua demissão e remove seus cargos.</p>
+                    </div>
+                    <div class="command-item">
+                        <strong>/advertir</strong>
+                        <p>(Admin) Aplica uma advertência a um membro.</p>
+                    </div>
+                    <div class="command-item">
+                        <strong>/remover-adv</strong>
+                        <p>(Admin) Remove a advertência mais recente.</p>
+                    </div>
+                    <div class="command-item">
+                        <strong>/aviso</strong>
+                        <p>(Admin) Envia um aviso oficial para a equipe.</p>
+                    </div>
+                    <div class="command-item">
+                        <strong>/listarboletins</strong>
+                        <p>Lista todos os boletins de serviço registrados.</p>
+                    </div>
+                    <div class="command-item">
+                        <strong>/doar</strong>
+                        <p>Mostra o link para ajudar a manter o bot online.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="support" class="section animated-section">
+            <div class="container">
+                <h2>Mantenha o Rubinho Online!</h2>
+                <p>
+                    Custos de servidor e manutenção são reais. Cada contribuição nos ajuda a manter o bot no ar e a desenvolver novas funcionalidades incríveis.
+                </p>
+                <a href="https://livepix.gg/rubinhobot" target="_blank" class="cta-button">
+                    <i class="fas fa-heart"></i> APOIE O RUBINHO
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Rubinho Bot. Todos os direitos reservados. Desenvolvido com <i class="fas fa-code"></i> e <i class="fas fa-heart"></i> por Ghost e Derxan.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const animatedSections = document.querySelectorAll(".animated-section");
+
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            animatedSections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
